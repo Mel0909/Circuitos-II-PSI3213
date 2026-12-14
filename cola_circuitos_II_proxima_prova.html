@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cola Circuitos II — próxima prova</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script>
+  // Abra com #limpa no fim do endereço para ver a versão final (some o vermelho, o azul vira preto).
+  if (location.hash === '#limpa') document.documentElement.classList.add('limpa');
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+  @page { size: A4; margin: 6mm; }
+  :root { --azul: #1f3a75; --faixa: #dde3ef; --regra: #444; --cinza: #777; --linha: #c9d0de;
+          --tira: #c62828; --tira-faixa: #fbe1e1; --poe: #1258c4; --poe-faixa: #dce9fb; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+  body {
+    font-family: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", "Times New Roman", serif;
+    font-size: 8.9pt; line-height: 1.16;
+  }
+  /* um único fluxo em 2 colunas: frente = col. 1 e 2, verso = col. 3 e 4 */
+  .folha { column-count: 2; column-gap: 7mm; column-rule: 0.6pt solid var(--regra); column-fill: auto; }
+  h2 {
+    background: var(--faixa); color: var(--azul);
+    font-size: 8.9pt; letter-spacing: .06em; text-transform: uppercase;
+    margin: 4px 0 2px; padding: 1px 5px; font-weight: bold;
+    break-after: avoid;
+  }
+  h3 { font-size: 8.9pt; margin: 3px 0 1px; color: var(--azul); break-after: avoid; }
+  .topo { margin-top: 0 !important; }
+  p { margin: 0 0 1px; break-inside: avoid; }
+  .peq { font-size: 7.6pt; color: var(--cinza); }
+  .katex { font-size: 1.04em; }
+  .katex-display { margin: 2px 0; break-inside: avoid; }
+  .junto { break-inside: avoid; }
+  svg.desenho { display: block; width: 100%; height: auto; margin: 1px 0 2px; }
+
+  table.t { width: 100%; border-collapse: collapse; margin: 1px 0 2px; break-inside: avoid; }
+  table.t td, table.t th { padding: 1.5px 2px; vertical-align: middle; white-space: nowrap; }
+  table.t tr + tr td { border-top: 0.4pt solid var(--linha); }
+  table.t th { font-weight: bold; color: var(--azul); font-size: 8.4pt; text-align: left; border-bottom: 0.6pt solid var(--azul); }
+  table.t td.s { color: var(--cinza); padding: 0 3px; text-align: center; }
+  table.t td.g { width: 2mm; }
+  table.t td.r { font-weight: bold; }
+  table.t td.w { white-space: normal; }
+
+  /* ---------- marcação de revisão ---------- */
+  .legenda { column-span: all; font-size: 9pt; margin: 0 0 4px; padding: 2px 5px; border: 0.6pt solid #999; }
+  .legenda .tira-t { color: var(--tira); font-weight: bold; }
+  .legenda .poe-t { color: var(--poe); font-weight: bold; }
+  .tira, .tira .peq, .tira th, .tira td.s { color: var(--tira); }
+  .tira { text-decoration: line-through; text-decoration-color: rgba(198,40,40,.55); }
+  .tira h2, h2.tira { background: var(--tira-faixa); color: var(--tira); }
+  .poe, .poe .peq, .poe th, .poe td.s, .poe h3 { color: var(--poe); }
+  .poe h2, h2.poe { background: var(--poe-faixa); color: var(--poe); }
+  .poe .tira, .poe .tira.peq { color: var(--tira); }
+  .tira .poe, .tira .poe .peq { color: var(--tira); }
+
+  /* ---------- versão final (#limpa) ---------- */
+  .limpa .legenda, .limpa .tira { display: none; }
+  .limpa .poe { color: inherit; }
+  .limpa .poe .peq, .limpa .poe td.s { color: var(--cinza); }
+  .limpa .poe th, .limpa .poe h3 { color: var(--azul); }
+  .limpa .poe h2, .limpa h2.poe { background: var(--faixa); color: var(--azul); }
+  /* .limpa .quebra { break-before: column; margin-top: 0; } */
+</style>
+</head>
+<body>
+<div class="folha">
+
+<p class="legenda"><span class="tira-t">vermelho = tirar</span> (já caiu) &nbsp;·&nbsp; <span class="poe-t">azul = adicionar</span> (Tópicos 05, 06, 07 + Thévenin/Norton do 04) &nbsp;·&nbsp; preto = manter &nbsp;·&nbsp; <span class="peq">versão final: abrir com <b>#limpa</b> no fim do endereço</span></p>
+
+<!-- ============================ LAPLACE ============================ -->
+<h2 class="topo">Laplace — pares</h2>
+<table class="t">
+<tr><td>$\delta(t)$</td><td class="s">↔</td><td>$1$</td><td class="g"></td><td>$\delta(t-a)$</td><td class="s">↔</td><td>$e^{-as}$</td></tr>
+<tr><td>$H(t)$</td><td class="s">↔</td><td>$\dfrac{1}{s}$</td><td class="g"></td><td>$E\,H(t)$</td><td class="s">↔</td><td>$\dfrac{E}{s}$</td></tr>
+<tr><td>$e^{at}$</td><td class="s">↔</td><td>$\dfrac{1}{s-a}$</td><td class="g"></td><td>$te^{at}$</td><td class="s">↔</td><td>$\dfrac{1}{(s-a)^2}$</td></tr>
+<tr><td>$t\,H(t)$</td><td class="s">↔</td><td>$\dfrac{1}{s^2}$</td><td class="g"></td><td>$\dfrac{t^{k-1}e^{pt}}{(k-1)!}$</td><td class="s">↔</td><td>$\dfrac{1}{(s-p)^k}$</td></tr>
+<tr><td>$\operatorname{sen}\omega t$</td><td class="s">↔</td><td>$\dfrac{\omega}{s^2+\omega^2}$</td><td class="g"></td><td>$\cos\omega t$</td><td class="s">↔</td><td>$\dfrac{s}{s^2+\omega^2}$</td></tr>
+</table>
+<table class="t">
+<tr><td>$e^{-at}\!\operatorname{sen}\omega t$</td><td class="s">↔</td><td>$\dfrac{\omega}{(s+a)^2+\omega^2}$</td><td class="g"></td><td>$e^{-at}\!\cos\omega t$</td><td class="s">↔</td><td>$\dfrac{s+a}{(s+a)^2+\omega^2}$</td></tr>
+<tr><td>$t\operatorname{sen}\omega t$</td><td class="s">↔</td><td>$\dfrac{2\omega s}{(s^2+\omega^2)^2}$</td><td class="g"></td><td>$t\cos\omega t$</td><td class="s">↔</td><td>$\dfrac{s^2-\omega^2}{(s^2+\omega^2)^2}$</td></tr>
+<tr><td colspan="7">$A\cos(\omega t+\varphi)\;\leftrightarrow\;A\,\dfrac{s\cos\varphi-\omega\operatorname{sen}\varphi}{s^2+\omega^2}$</td></tr>
+</table>
+<p>$\cos\omega t=\dfrac{e^{j\omega t}+e^{-j\omega t}}{2}$, $\;\operatorname{sen}\omega t=\dfrac{e^{j\omega t}-e^{-j\omega t}}{2j}$</p>
+
+<div>
+<h2>Laplace — propriedades</h2>
+<table class="t">
+<tr><td>$tf$</td><td class="s">→</td><td>$-F'(s)$</td><td class="g"></td><td>$t^nf$</td><td class="s">→</td><td>$(-1)^nF^{(n)}(s)$</td></tr>
+<tr><td>$e^{-at}f$</td><td class="s">→</td><td>$F(s+a)$</td><td class="g"></td><td>$e^{at}f$</td><td class="s">→</td><td>$F(s-a)$</td></tr>
+<tr><td>$f(at)$</td><td class="s">→</td><td>$\frac1aF\big(\frac sa\big)$</td><td class="g"></td><td>$f'$</td><td class="s">→</td><td>$sF-f(0^-)$</td></tr>
+<tr><td colspan="7">$f(t-a)H(t-a)\;\to\;e^{-as}F(s)$ <span class="peq">($t=(t-a)+a$)</span></td></tr>
+<tr><td colspan="7">$f^{(n)}\;\to\;s^nF-s^{n-1}f(0^-)-\dots-f^{(n-1)}(0^-)$</td></tr>
+</table>
+<p><b>TVI:</b> $f(0^+)=\lim_{s\to\infty}sF(s)$</p>
+<p><b>TVF:</b> $y(\infty)=\lim_{s\to0}sY(s)$ <span class="peq">(polos de $sY$ em Re &lt; 0)</span></p>
+</div>
+
+<!-- ============================ ELEMENTOS ============================ -->
+<h2>Elementos em s</h2>
+<table class="t">
+<tr><th></th><th>Série</th><th>Norton</th></tr>
+<tr><td class="r">C</td><td>$V_C=\dfrac{I_C}{sC}+\dfrac{v_0}{s}$</td><td>$I_C=sCV_C-Cv_0$</td></tr>
+<tr><td class="r">L</td><td>$V_L=sLI_L-Li_0$</td><td>$I_L=\dfrac{V_L}{sL}+\dfrac{i_0}{s}$</td></tr>
+</table>
+<p>$v_0=v_C(0^-)$, $i_0=i_L(0^-)$ <span class="peq">(fonte $Cv_0$ entra no nó +)</span></p>
+<p>$Z_R=R$, $\;Z_L=sL$, $\;Z_C=\dfrac{1}{sC}$</p>
+<p>RPS ($s=j\omega$): $\;Z_L=j\omega L$, $\;Z_C=\dfrac{1}{j\omega C}$<span class="poe">$\,=\dfrac{-j}{\omega C}$</span></p>
+
+<div class="tira">
+<h2>2ª ordem</h2>
+$$s^2+2\alpha s+\omega_0^2=s^2+2\zeta\omega_ns+\omega_n^2$$
+<table class="t">
+<tr><td class="r">super</td><td>$\alpha>\omega_0$</td><td>$Ae^{s_1t}+Be^{s_2t}$</td></tr>
+<tr><td class="r">crítico</td><td>$\alpha=\omega_0$</td><td>$(A+Bt)e^{-\alpha t}$</td></tr>
+<tr><td class="r">sub</td><td>$\alpha<\omega_0$</td><td>$e^{-\alpha t}(A\cos\omega_dt+B\operatorname{sen}\omega_dt)$</td></tr>
+</table>
+<p>$\omega_d=\sqrt{\omega_0^2-\alpha^2}$</p>
+<p>$a_2s^2+a_1s+a_0$: $\;p_1+p_2=-\dfrac{a_1}{a_2}$, $\;p_1p_2=\dfrac{a_0}{a_2}$</p>
+<p class="peq">(ζ e ωₙ foram para a seção de Bode)</p>
+</div>
+
+<!-- ============================ NOVO: THÉVENIN / NORTON ============================ -->
+<div class="poe">
+<h2>Thévenin, Norton<span class="tira">, superposição</span></h2>
+<p class="peq">1º marcar os terminais, a polaridade de $V$ e o sentido de $I$</p>
+<p><b>$V_{Th}=V_{oc}$:</b> tensão nos terminais em aberto <span class="peq">(com todas as fontes e CI)</span></p>
+<p><b>$I_N=I_{sc}$:</b> corrente no curto externo, no sentido convencionado <span class="peq">(ramos internos continuam)</span></p>
+<p><b>$Z_{Th}$:</b> zerar fontes indep. (E→curto, J→aberto) <b>e CI</b>; vinculadas <b>ativas</b>; L e C ficam</p>
+$$Z_{Th}=\frac{V_T}{I_T}\;\;(I_T\text{ entra pelo }+)\qquad Z_{Th}=\frac{V_{Th}}{I_N}$$
+<p class="peq">teste: impor $V_T$ e achar $I_T$ ou impor $I_T$ e achar $V_T$ (o que simplificar); só vinculadas ⇒ $V_{Th}=0$, usar teste</p>
+<p>Porta: $V=V_{Th}-Z_{Th}I_p$ <span class="peq">($I_p$ saindo p/ carga)</span>; Norton: $I_N\parallel Z_{Th}$</p>
+<p class="tira"><b>Superposição:</b> 1 fonte (ou CI) por vez, vinculadas sempre ativas; mesmas referências, somar com sinal</p>
+<p class="peq tira">potência NÃO superpõe ($R(i_1+i_2)^2$ tem termo cruzado) ⇒ calcular com $V$, $I$ totais</p>
+</div>
+
+<!-- ============================ MALHAS ============================ -->
+<h2>Malhas (LKT)</h2>
+$$\mathbf Z(s)\,\mathbf I=\mathbf V_{\text{fontes}}$$
+<p>$Z_{kk}=\sum$ imp. da malha, $\;Z_{kj}=-\sum$ imp. comuns <span class="peq">(correntes de malha todas no mesmo sentido)</span></p>
+<p><b>Memória</b> (lado direito, no sentido de $I$): $\;L$: $+Li_0$, $\;C$: $-v_0/s$</p>
+<p><b>Supermalha:</b> $I_a-I_b=I_s$ <span class="peq">(fonte de corrente comum)</span></p>
+<p><b>Fonte vinculada:</b> escrever o controle em função das $I$ <span class="peq">($\mathbf Z$ deixa de ser simétrica)</span></p>
+
+<!-- ============================ FCP / ESTABILIDADE / ROUTH (sai) ============================ -->
+<div class="tira">
+<h2>FCP — frequências próprias</h2>
+<p><b>FCP:</b> raízes de $\det\mathbf Z_{\text{malhas}}(s)=0$ <span class="peq">(ou $\det\mathbf Y_{\text{nós}}$)</span></p>
+<p class="peq">fontes indep. zeradas (E: curto, J: aberto), vinculadas mantidas; limpar denominadores em $s$</p>
+$$y_{\text{livre}}(t)=\sum_i K_i\,e^{s_it}$$
+<p class="peq">raiz de multiplicidade $r$: $t^{r-1}e^{s_it}$; par complexo $\sigma\pm j\omega$: $e^{\sigma t}\cos(\omega t+\varphi)$</p>
+<p><b>$K_i$ pelas CI</b> <span class="peq">(sem impulso; com $k=1$ conservar $\lambda(0^+)=\lambda(0^-)$)</span></p>
+$$i_L(0^+)=i_L(0^-),\qquad v_C(0^+)=v_C(0^-)$$
+<p>1 FCP $p_1$: $\;y_{\text{livre}}(t)=y(0^+)\,e^{p_1t}$</p>
+<p><b>Nº de FCPs</b> $\le$ nº de $L$ e $C$; cai 1 por:</p>
+<p>laço só de $C$ (e E) · corte só de $L$ (e J) · par com $k=1$</p>
+<p>FCP não dependem da entrada nem da saída</p>
+<p><b>Polos de $H$</b> $\subset$ FCP <span class="peq">(diferem só por cancelamento exato)</span></p>
+
+</div>
+
+<!-- ESTABILIDADE (mantida) -->
+<div class="junto">
+<h2>Estabilidade</h2>
+<p><b>Interna</b>, pelas FCPs:</p>
+<table class="t">
+<tr><th>FCPs</th><th>Classificação</th></tr>
+<tr><td class="w">todas com Re &lt; 0</td><td class="r">assint. estável</td></tr>
+<tr><td class="w">simples em $j\omega$ (inclui $0$), resto Re &lt; 0</td><td class="r">estável (marginal)</td></tr>
+<tr><td class="w">alguma Re &gt; 0 ou múltipla em $j\omega$</td><td class="r">instável</td></tr>
+</table>
+<p><b>Entrada–saída (BIBO)</b>, pelos polos de $G(s)$:</p>
+<table class="t">
+<tr><th>Polos de $G$</th><th>Classificação</th></tr>
+<tr><td class="w">todos com Re &lt; 0</td><td class="r">estável</td></tr>
+<tr><td class="w">algum com Re $\ge0$ (inclui $j\omega$)</td><td class="r">instável</td></tr>
+</table>
+</div>
+<div class="tira">
+<p class="peq">assint. estável ⇒ BIBO estável (a volta falha se houver cancelamento)</p>
+<p><b>RPS</b> ⇔ transitório $K_ie^{s_it}\to0$ ⇔ FCPs Re &lt; 0</p>
+<p class="peq">com parâmetro: impor Re $s_i&lt;0$ ⇒ condição no parâmetro; polo em $j\omega_0$ excitado ⇒ $t\operatorname{sen}\omega_0t$</p>
+<p>RLC passivo (+ mútuas): sempre Re $\le0$</p>
+<p class="peq">instabilidade só com fonte vinculada / AO ⇒ achar faixa do ganho</p>
+<p><b>Necessária:</b> todos os coef. presentes e de mesmo sinal</p>
+<table class="t">
+<tr><th>Ordem</th><th>Assint. estável ⇔</th></tr>
+<tr><td>$a_2s^2+a_1s+a_0$</td><td>coef. de mesmo sinal</td></tr>
+<tr><td>$a_3s^3+a_2s^2+a_1s+a_0$</td><td>coef. $>0$ e $a_2a_1>a_3a_0$</td></tr>
+</table>
+<p><b>Limite (oscila):</b></p>
+<p>2ª: $a_1=0$ ⇒ $\omega=\sqrt{a_0/a_2}$</p>
+<p>3ª: $a_2a_1=a_3a_0$ ⇒ $\omega=\sqrt{a_1/a_3}=\sqrt{a_0/a_2}$</p>
+
+<h2>Routh–Hurwitz</h2>
+$$\begin{array}{c|cccc}s^n&a_n&a_{n-2}&a_{n-4}&\cdots\\ s^{n-1}&a_{n-1}&a_{n-3}&a_{n-5}&\cdots\\ s^{n-2}&b_1&b_2&\cdots&\\ s^{n-3}&c_1&c_2&\cdots&\\ \vdots&&&&\end{array}$$
+$$b_1=\frac{a_{n-1}a_{n-2}-a_na_{n-3}}{a_{n-1}}\qquad b_2=\frac{a_{n-1}a_{n-4}-a_na_{n-5}}{a_{n-1}}$$
+$$c_1=\frac{b_1a_{n-3}-a_{n-1}b_2}{b_1}$$
+<p>nº de trocas de sinal na 1ª coluna $=$ nº de raízes com Re &gt; 0</p>
+<p><b>Linha toda nula:</b> raízes simétricas (ex.: $\pm j\omega$); usar a derivada do polinômio auxiliar (linha de cima)</p>
+</div>
+
+<!-- ============================ NOVO: POTÊNCIA ============================ -->
+<div class="poe">
+<h2>Potência em RPS</h2>
+<p>Fasor <b>eficaz</b>: $v=\sqrt2\,V\cos(\omega t+\theta_v)\leftrightarrow\hat V=V\angle\theta_v$, $\;V=\dfrac{V_m}{\sqrt2}$</p>
+<p class="poe">$i=\sqrt2\,I\cos(\omega t+\theta_i)\leftrightarrow\hat I=I\,e^{j\theta_i}=I\angle\theta_i$, $\;I=\dfrac{I_m}{\sqrt2}$</p>
+<p class="peq">seno: $\operatorname{sen}\alpha=\cos(\alpha-90^\circ)$; $\omega=2\pi f$; com picos: $S=\tfrac12\hat V_m\hat I_m^*$</p>
+$$S=\hat V\,\hat I^{*}=P+jQ,\qquad |S|=VI=\sqrt{P^2+Q^2}$$
+<p>$\varphi=\theta_v-\theta_i$: $\;P=VI\cos\varphi$<span class="poe">$\,=R|I|^2$</span> [W], $\;Q=VI\operatorname{sen}\varphi$<span class="poe">$\,=X|I|^2$</span> [var]</p>
+<p>$\text{fp}=\cos\varphi=\dfrac{P}{|S|}$, $\;Q=P\tan\varphi$, $\;|S|$ [VA]</p>
+<p class="peq">receptor ($I$ entra no +): $S$ recebida · gerador: $S$ fornecida</p>
+<table class="t">
+<tr><th></th><th>corrente</th><th>carga</th><th>fp</th></tr>
+<tr><td>$Q>0$, $\varphi>0$</td><td>atrasada</td><td>indutiva</td><td>atrasado</td></tr>
+<tr><td>$Q<0$, $\varphi<0$</td><td>adiantada</td><td>capacitiva</td><td>adiantado</td></tr>
+</table>
+<p class="peq tira">mesmo fp nos dois casos ⇒ olhar o sinal de $Q$</p>
+<p class="poe"><b>"fp $x$ indutivo/atrasado":</b> $\varphi=+\arccos x$ ⇒ $Q=+P\tan\varphi$; <b>capacitivo/adiantado:</b> $\varphi=-\arccos x$ ⇒ $Q<0$</p>
+<p>$p(t)=VI\cos\varphi+VI\cos(2\omega t+\theta_v+\theta_i)$</p>
+<p>$\alpha=\omega t+\theta_v$: $\;p(t)=\underbrace{P[1+\cos2\alpha]}_{\geq0}+\underbrace{Q\operatorname{sen}2\alpha}_{\text{média }0}$</p>
+<p><b>Def. de $Q$:</b> amplitude da parcela de $p(t)$ com média zero = energia que vai e volta entre fonte e L/C (não realiza trabalho, mas aumenta $I$ e as perdas). $P$ = valor médio de $p(t)$.</p>
+<p class="peq">$Q>0$: absorve reativo (L) · $Q<0$: fornece reativo (C) · $Q_L=2\omega\overline W_L$, $Q_C=-2\omega\overline W_C$</p>
+<h3>Em Z e Y</h3>
+$$S=Z|I|^2=\frac{|V|^2}{Z^*}=Y^*|V|^2$$
+<p class="peq">pois $S=\hat V\hat I^*=Z\hat I\hat I^*=Z|I|^2$</p>
+<p><b>Impedância</b> $Z=R+jX$ [Ω]: $R$ = resistência, $X$ = reatância</p>
+<p><b>Admitância</b> $Y=\dfrac1Z=G+jB$ [S]: $G$ = condutância, $B$ = susceptância</p>
+<p class="peq">$G=\dfrac{R}{|Z|^2}$, $B=\dfrac{-X}{|Z|^2}$ ($G\neq1/R$ se $X\neq0$); C: $B=\omega C$, L: $B=-\dfrac1{\omega L}$</p>
+<p>$P=RI^2=GV^2$, $\;Q=XI^2=-BV^2$</p>
+<table class="t">
+<tr><th></th><th>$Z$</th><th>$\theta_v-\theta_i$</th><th>$P$</th><th>$Q$</th></tr>
+<tr><td class="r">R</td><td>$R$</td><td>$0^\circ$</td><td>$VI=RI^2$</td><td>$0$</td></tr>
+<tr><td class="r">L</td><td>$jX_L$</td><td>$+90^\circ$</td><td>$0$</td><td>$+VI=+X_LI^2$</td></tr>
+<tr><td class="r">C</td><td>$-jX_C$</td><td>$-90^\circ$</td><td>$0$</td><td>$-VI=-X_CI^2$</td></tr>
+</table>
+<p class="peq">$X_L=\omega L$, $X_C=\dfrac1{\omega C}$; $\;Q_L=\dfrac{V^2}{X_L}$, $Q_C=-\dfrac{V^2}{X_C}=-\omega CV^2$</p>
+<p><b>Ex.:</b> $Z_C=-j10$: $S_C=-j10\,|I|^2\Rightarrow Q_C=-10\,|I|^2$ <span class="peq">($|I|^2$ sem arredondar)</span></p>
+<p><b>Recuperar:</b> $\hat I^*=\dfrac{S}{\hat V}$ (depois conjugar), $\;Z=\dfrac{|V|^2}{S^*}$<span class="poe">$=\dfrac{S}{|I|^2}$</span></p>
+<p>$|I|=\sqrt{|S|/|Z|}$ <span class="peq">(não usar $|S|/Z$)</span></p>
+<p class="poe">$|Z|=\dfrac{V}{I}$, $\;\angle Z=\varphi$ ⇒ $Z=|Z|(\cos\varphi+j\operatorname{sen}\varphi)$ <span class="peq">(ângulo do fp = ângulo de $Z$)</span></p>
+<p>Energia máx.: $w_L=LI^2=\dfrac{Q_L}{\omega}$, $\;w_C=CV^2=\dfrac{|Q_C|}{\omega}$ <span class="peq">($I$, $V$ eficazes)</span></p>
+<h3>Várias cargas e linha</h3>
+<p>$S_T=\sum P_k+j\sum Q_k$ <span class="peq">(nunca somar $|S_k|$; só depois $|S_T|$, fp, $I$)</span></p>
+<p class="peq poe">correntes: $\hat I=\hat I_1+\hat I_2$ como fasores; $|I_1|+|I_2|$ só se as $Z_k$ têm o mesmo ângulo</p>
+<p>mesma $V$: $\hat I_T=S_T^*/\hat V^*$</p>
+<p><b>Balanço:</b> $S_{\text{forn}}=S_{\text{linha}}+\sum S_{\text{cargas}}$, $\;S_{\text{linha}}=|I|^2Z_\ell$</p>
+<p class="peq">$\sum S_k=0$ com todos os ramos em receptor; fp na fonte ≠ fp na carga se há linha</p>
+
+<div class="tira">
+<h2>Correção do fp</h2>
+<p class="peq">C em paralelo com a carga: $P$ da carga não muda</p>
+<p>$Q_i=P\tan\varphi_i$, $\;Q_f=P\tan\varphi_f$ <span class="peq">($\varphi_f<0$ se alvo adiantado)</span></p>
+<p>$Q_{\text{cap}}=-\omega C\,|V_{\text{cap}}|^2=Q_f-Q_i$</p>
+$$C=\frac{P\,(\tan\varphi_i-\tan\varphi_f)}{\omega\,|V_{\text{cap}}|^2}$$
+<p class="peq">$|V_{\text{cap}}|$ eficaz nos terminais do C (se há queda na linha, achar antes); $\omega=2\pi f$</p>
+<p>Linha: $I=\dfrac{P}{V\,\text{fp}}$ ⇒ $\dfrac{P_{\ell,f}}{P_{\ell,i}}=\Big(\dfrac{\text{fp}_i}{\text{fp}_f}\Big)^2$ <span class="peq">(mesma $P$, $V$)</span></p>
+<div class="poe junto exemplo">
+<p><b>Ex. (Teste 3):</b> $Z=3+j4\,\Omega$, $v=50\sqrt2\cos(3000\pi t+30^\circ)$; C em paralelo p/ fp $0{,}966$ atrasado</p>
+<svg class="desenho" viewBox="0 0 330 118" xmlns="http://www.w3.org/2000/svg" font-family="KaTeX_Main, Times New Roman, serif" font-size="10" fill="none" stroke="currentColor" stroke-width="1.1">
+  <!-- circuito -->
+  <path d="M22 14 H155 M22 104 H155"/>
+  <path d="M22 14 V45 M22 73 V104"/>
+  <circle cx="22" cy="59" r="14"/>
+  <path d="M14 59 q4 -7 8 0 t8 0"/>
+  <text x="28" y="40" stroke="none" fill="currentColor" font-size="9">+</text>
+  <path d="M52 14 l-6 -3.5 v7 z" fill="currentColor"/>
+  <text x="42" y="10" stroke="none" fill="currentColor" font-style="italic">I</text>
+  <!-- ramo da carga: R + L -->
+  <path d="M95 14 V22 l5 2.5 -10 5 10 5 -10 5 10 5 -10 5 5 2.5 V58"/>
+  <path d="M95 58 c8 0 8 8 0 8 c8 0 8 8 0 8 c8 0 8 8 0 8 V104"/>
+  <text x="104" y="40" stroke="none" fill="currentColor">3 Ω</text>
+  <text x="104" y="73" stroke="none" fill="currentColor">j4 Ω</text>
+  <path d="M84 20 V98" stroke-dasharray="2 2" stroke-width="0.6"/>
+  <text x="62" y="62" stroke="none" fill="currentColor" font-size="9">Z</text>
+  <!-- ramo do C -->
+  <path d="M155 14 V54 M145 54 H165 M145 62 H165 M155 62 V104"/>
+  <text x="168" y="62" stroke="none" fill="currentColor" font-style="italic">C</text>
+  <circle cx="95" cy="14" r="1.8" fill="currentColor"/><circle cx="95" cy="104" r="1.8" fill="currentColor"/>
+  <text x="2" y="62" stroke="none" fill="currentColor" font-style="italic" font-size="9">v</text>
+  <text x="30" y="96" stroke="none" fill="currentColor" font-size="8.5">50∠30° ef.</text>
+  <!-- triângulo de potências -->
+  <path d="M196 106 H280 V6 Z"/>
+  <path d="M196 106 L280 86"/>
+  <path d="M286 8 V78" stroke-width="1.4"/>
+  <path d="M286 85 l-3 -7 h6 z" fill="currentColor"/>
+  <text x="291" y="42" stroke="none" fill="currentColor" font-size="9">Q<tspan baseline-shift="sub" font-size="6.5">C</tspan></text>
+  <text x="289" y="53" stroke="none" fill="currentColor" font-size="8.5">−320</text>
+  <path d="M318 6 V106 M314 6 H322 M314 106 H322" stroke-width="0.7"/>
+  <text x="0" y="0" stroke="none" fill="currentColor" font-size="9" text-anchor="middle" transform="translate(328 56) rotate(-90)">Q<tspan baseline-shift="sub" font-size="6.5">i</tspan> = 400</text>
+  <text x="222" y="58" stroke="none" fill="currentColor" font-size="9">S<tspan baseline-shift="sub" font-size="6.5">i</tspan></text>
+  <text x="236" y="90" stroke="none" fill="currentColor" font-size="9">S<tspan baseline-shift="sub" font-size="6.5">f</tspan></text>
+  <text x="246" y="102" stroke="none" fill="currentColor" font-size="8">Q<tspan baseline-shift="sub" font-size="6.5">f</tspan> = 80</text>
+  <text x="214" y="117" stroke="none" fill="currentColor">P = 300 W</text>
+  <path d="M220 106 A24 24 0 0 0 219.18 99.79" stroke-width="0.7"/>
+  <text x="225" y="104.5" stroke="none" fill="currentColor" font-size="7">15°</text>
+  <path d="M209 106 A13 13 0 0 0 203.8 95.6" stroke-width="0.7"/>
+  <text x="189" y="95" stroke="none" fill="currentColor" font-size="7.5">53°</text>
+</svg>
+<p>$I=\dfrac{V}{Z}=\dfrac{50\angle30^\circ}{5\angle53{,}1^\circ}=10\angle{-23{,}1^\circ}$ ⇒ $P=RI^2=300$ W, $Q_i=XI^2=400$ var</p>
+<p>$\varphi_f=\arccos0{,}966=15^\circ$ ⇒ $Q_f=300\tan15^\circ=80{,}3$ var</p>
+<p>$Q_C=Q_f-Q_i=-319{,}7$ var ⇒ $C=\dfrac{319{,}7}{3000\pi\cdot50^2}=13{,}6\,\mu$F</p>
+<p class="peq">C fica direto na fonte ⇒ $|V_C|=50$ V; atrasado ⇒ $\varphi_f>0$ (não passar do ponto)</p>
+</div>
+</div>
+
+<h2>Máx. transferência de potência</h2>
+<p class="peq">Thévenin visto dos terminais da carga (tudo que não é a carga entra no equivalente)</p>
+$$P_L=\frac{|V_{Th}|^2R_L}{(R_{Th}+R_L)^2+(X_{Th}+X_L)^2}$$
+<p><b>$R_L$ e $X_L$ livres:</b> $Z_L=Z_{Th}^*$, $\;P_{\max}=\dfrac{|V_{Th}|^2}{4R_{Th}}$</p>
+<p class="peq">$V_{Th}$ eficaz (se pico: $/8R_{Th}$); rendimento no casamento = 50%</p>
+<p><b>Só $R_L$ (resistiva):</b> $R_L=|Z_{Th}|$</p>
+<p class="peq">$X_L$ fixo e $R_L$ livre: $R_L=\sqrt{R_{Th}^2+(X_{Th}+X_L)^2}$</p>
+<p><b>Via transf. ideal:</b> carga vista $n^2Z_L$ ⇒ $n^2R_L=R_{Th}$</p>
+</div>
+
+<!-- ============================ MÚTUA (verso) ============================ -->
+<h2 class="quebra">Matriz L e energia</h2>
+$$\begin{bmatrix}\lambda_1\\ \lambda_2\end{bmatrix}=\underbrace{\begin{bmatrix}L_1 & m\\ m & L_2\end{bmatrix}}_{\mathbf L}\begin{bmatrix}i_1\\ i_2\end{bmatrix}$$
+<p>$\mathbf v=\mathbf L\,\dfrac{d\mathbf i}{dt}$, $\;m=+M$ se as duas correntes entram (ou saem) pelos pontos; senão $m=-M$</p>
+$$W=\tfrac12L_1i_1^2+m\,i_1i_2+\tfrac12L_2i_2^2$$
+$$W\ge0\iff\det\mathbf L=L_1L_2-M^2\ge0$$
+$$k=\frac{M}{\sqrt{L_1L_2}},\qquad 0\le k\le1$$
+<p><b>Mín.:</b> $i_1=-\tfrac{m}{L_1}i_2\Rightarrow W=\tfrac12\big(L_2-\tfrac{m^2}{L_1}\big)i_2^2$</p>
+<p><b>$k=1$:</b> $\det\mathbf L=0$ (não inverter), $n=\sqrt{L_1/L_2}$</p>
+$$W=\tfrac12\big(\sqrt{L_1}\,i_1\pm\sqrt{L_2}\,i_2\big)^2$$
+<p><b>Laplace</b> <span class="peq">($\mathcal L\{\tfrac{di}{dt}\}=sI-i(0^-)$)</span></p>
+$$\begin{bmatrix}V_1\\ V_2\end{bmatrix}=s\begin{bmatrix}L_1 & m\\ m & L_2\end{bmatrix}\begin{bmatrix}I_1\\ I_2\end{bmatrix}-\begin{bmatrix}L_1 & m\\ m & L_2\end{bmatrix}\begin{bmatrix}i_1(0^-)\\ i_2(0^-)\end{bmatrix}$$
+$$\begin{aligned}V_1&=sL_1I_1+s\,m\,I_2-\lambda_1(0^-)\\ V_2&=s\,m\,I_1+sL_2I_2-\lambda_2(0^-)\end{aligned}$$
+$$\begin{aligned}\lambda_1(0^-)&=L_1i_1(0^-)+m\,i_2(0^-)\\ \lambda_2(0^-)&=m\,i_1(0^-)+L_2i_2(0^-)\end{aligned}$$
+<p class="poe peq">$i_2(0^-)$ aparece na eq. da bobina 1 (e vice-versa), mesmo se $i_1(0^-)=0$</p>
+
+<div class="tira">
+<h2>Mútua nas malhas</h2>
+<p>1º tensão de cada bobina (pontos); 2º LKT</p>
+<p>Bobina entre malhas $a$ e $b$: corrente $I_a-I_b$</p>
+<p>Malha passa por bobina 1: termo $\pm sM\,I_{(2)}$</p>
+<p class="peq">$I_{(2)}$ = corrente da bobina 2; + se as duas entram (ou saem) pelos pontos</p>
+<p>Duas na mesma malha: $s(L_1+L_2\pm2M)$</p>
+<p><b>Secundário aberto:</b> $I_2=0$, mas $V_2=\pm sM\,I_1$ <span class="peq">(ainda há tensão induzida)</span></p>
+<p>$\mathbf Z$ simétrica ($Z_{ab}=Z_{ba}$) sem vinculadas</p>
+<p><b>CI:</b> fonte $+\lambda_k(0^-)$ no lado direito, sentido da corrente da bobina</p>
+<p class="peq">nós exige $\mathbf L^{-1}$ (não existe se $k=1$) ⇒ preferir malhas</p>
+</div>
+
+<div class="tira">
+<h2>Duas malhas acopladas</h2>
+<p class="peq">correntes entrando pelos pontos ($m=M$)</p>
+$$\begin{aligned}E&=(R_1+sL_1)I_1+sM\,I_2\\ 0&=sM\,I_1+(R_2+sL_2)I_2\end{aligned}$$
+<p><b>FCP:</b> $(R_1+sL_1)(R_2+sL_2)-s^2M^2=0$</p>
+<p>$(L_1L_2-M^2)s^2+(R_1L_2+R_2L_1)s+R_1R_2=0$</p>
+<p>$k=1$ ⇒ 1ª ordem: $s=-\dfrac{R_1R_2}{R_1L_2+R_2L_1}$</p>
+$$Z_{in}=R_1+sL_1-\frac{s^2M^2}{R_2+sL_2}$$
+<p>RPS: $Z_{in}=R_1+j\omega L_1+\dfrac{\omega^2M^2}{Z_2}$ <span class="peq">($Z_2=R_s+jX_s$: malha 2 toda)</span></p>
+<p>$\dfrac{\omega^2M^2}{Z_2}=\dfrac{\omega^2M^2(R_s-jX_s)}{R_s^2+X_s^2}$ <span class="peq">(sec. indutivo reduz $X$ vista)</span></p>
+<p>Logo após degrau: $L_{ef}=L_1-\dfrac{M^2}{L_2}$</p>
+</div>
+
+<h2>Associações</h2>
+<p><b>Série:</b> $L_\pm=L_1+L_2\pm2M$, $\;M=\dfrac{L_+-L_-}{4}$</p>
+<p><b>Paralelo:</b> $L_{eq}=\dfrac{L_1L_2-M^2}{L_1+L_2-2m}$ <span class="peq">($m=+M$: pontos no mesmo nó)</span></p>
+<p><b>Geral:</b> $L_{eq}=\dfrac{V}{sJ}$ <span class="peq">(CI nulas; aplicar $V$ e achar a corrente total $J$)</span></p>
+
+<h2>Perfeito × ideal</h2>
+<p class="poe">$k=1$: $\;M=\sqrt{L_1L_2}$, $\;\dfrac{L_1}{L_2}=\Big(\dfrac{N_1}{N_2}\Big)^2$, $\;n=\dfrac{N_1}{N_2}$</p>
+<p><b>Ideal:</b> $v_1=nv_2$, $\;i_1=-\tfrac{i_2}{n}$, $\;Z_{in}=n^2Z_L$</p>
+<p class="poe peq">$i_1,i_2$ entrando pelos pontos; se $i_L$ sai pelo ponto do sec. ($i_L=-i_2$): $i_1=i_L/n$; $\;\hat V_1\hat I_1^*=\hat V_2\hat I_L^*$</p>
+<p><b>Perfeito</b> ($k=1$, $L$ finitas): $v_1=nv_2$,</p>
+<p>$i_1+\tfrac{i_2}{n}=i_m$, $\;v_1=L_1\dfrac{di_m}{dt}$ <span class="peq">($i_m\neq0$)</span></p>
+<div class="poe">
+<p class="peq">deu $L_1$, $L_2$, $M$ ⇒ equações das bobinas, não a razão de espiras</p>
+<p><b>Reflexão:</b> lado 2 visto do 1: $\times\big(\tfrac{N_1}{N_2}\big)^2=n^2$</p>
+<p>lado 1 levado ao 2: $\times\big(\tfrac{N_2}{N_1}\big)^2=\tfrac1{n^2}$</p>
+<p>$R'=n^2R$, $\;L'=n^2L$, $\;C'=C/n^2$; $\;V'=nV$, $\;I'=I/n$</p>
+<p class="peq">travou? escrever $V$ e $I$ no lado de interesse e fazer $Z=V/I$</p>
+<div class="poe junto">
+<p><b>Usar:</b> refletir a carga ⇒ fica só o primário (some o trafo)</p>
+<svg class="desenho" viewBox="0 0 330 94" xmlns="http://www.w3.org/2000/svg" font-family="KaTeX_Main, Times New Roman, serif" font-size="10" fill="none" stroke="currentColor" stroke-width="1.1">
+  <circle cx="22" cy="50" r="12"/><path d="M16 50 q3 -5 6 0 t6 0"/><text x="9" y="34" stroke="none" fill="currentColor" font-style="italic">E</text>
+  <path d="M22 38 V12 H40 l2.5 -4 5 8 5 -8 5 8 5 -8 5 8 2.5 -4 H100 V28 c7 0 7 11 0 11 c7 0 7 11 0 11 c7 0 7 11 0 11 c7 0 7 11 0 11 V88 H22 V62"/>
+  <path d="M125 28 V12 H170 V36 l4 2.5 -8 5 8 5 -8 5 8 5 -8 5 4 2.5 V88 H125 V72"/>
+  <path d="M125 28 c-7 0 -7 11 0 11 c-7 0 -7 11 0 11 c-7 0 -7 11 0 11 c-7 0 -7 11 0 11 "/>
+  <path d="M110 24 V76 M115 24 V76"/>
+  <circle cx="93" cy="31" r="1.8" fill="currentColor"/><circle cx="132" cy="31" r="1.8" fill="currentColor"/>
+  <text x="48" y="28" stroke="none" fill="currentColor">R<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+  <text x="177" y="55" stroke="none" fill="currentColor">R<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+  <text x="104" y="84" stroke="none" fill="currentColor" font-size="8.5">n : 1</text>
+  <text x="80" y="40" stroke="none" fill="currentColor" font-size="9">+</text><text x="78" y="56" stroke="none" fill="currentColor" font-size="9">v<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+  <text x="139" y="40" stroke="none" fill="currentColor" font-size="9">+</text><text x="139" y="56" stroke="none" fill="currentColor" font-size="9">v<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+  <text x="193" y="55" stroke="none" fill="currentColor" font-size="15">⇒</text>
+  <circle cx="236" cy="50" r="12"/><path d="M230 50 q3 -5 6 0 t6 0"/><text x="223" y="34" stroke="none" fill="currentColor" font-style="italic">E</text>
+  <path d="M236 38 V12 H252 l2.5 -4 5 8 5 -8 5 8 5 -8 5 8 2.5 -4 H310 V36 l4 2.5 -8 5 8 5 -8 5 8 5 -8 5 4 2.5 V88 H236 V62"/>
+  <text x="260" y="28" stroke="none" fill="currentColor">R<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+  <text x="276" y="56" stroke="none" fill="currentColor" font-size="9">n²R<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+  <text x="316" y="44" stroke="none" fill="currentColor" font-size="9">+</text><text x="315" y="58" stroke="none" fill="currentColor" font-size="9">V<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+</svg>
+<p>$\hat V_1=\hat E\,\dfrac{n^2Z_L}{Z_1+n^2Z_L}$, $\;\hat I_1=\dfrac{\hat E}{Z_1+n^2Z_L}$, $\;\hat V_2=\dfrac{\hat V_1}{n}$, $\;\hat I_L=n\hat I_1$</p>
+<p class="peq">ideal não tem $j\omega L$: só R ⇒ $\hat V_1$ em fase com $\hat E$; ex.: $n=5$, $R_1=10$, $R_2=1$ ⇒ $25\,\Omega$, $V_1=10\cdot\tfrac{25}{35}=7{,}14\angle0^\circ$ V</p>
+</div>
+<p><b>Modelo real</b> (ref. ao primário):</p>
+$$Z_{in}=Z_1+\big[Z_m\parallel n^2(Z_2+Z_L)\big]$$
+<p class="peq">$Z_1=R_1+j\omega L_{\sigma1}$, $Z_2=R_2+j\omega L_{\sigma2}$, $Z_m=R_c\parallel j\omega L_m$</p>
+</div>
+
+<!-- ============================ NOVO: BODE ============================ -->
+<div class="poe">
+<h2>Bode — módulo e fase</h2>
+<p>$M_{dB}=20\log_{10}|G(j\omega)|$, $\;\phi=\arg G(j\omega)$; eixo $\omega$ em log</p>
+<table class="t">
+<tr><th>razão</th><td>$2$</td><td>$\sqrt2$</td><td>$3$</td><td>$5$</td><td>$10$</td><td>$\tfrac12$</td></tr>
+<tr><th>dB</th><td>$6{,}02$</td><td>$3{,}01$</td><td>$9{,}54$</td><td>$13{,}98$</td><td>$20$</td><td>$-6{,}02$</td></tr>
+</table>
+<h3>Normalizar sem perder o ganho</h3>
+<p>$s+a=a\,(1+s/a)$ <span class="peq">(o $a$ vai p/ o ganho; no denominador divide)</span></p>
+$$G=K_B\,s^q\,\frac{\prod(1+s/\omega_{z})}{\prod(1+s/\omega_{p})},\quad K_B=K\frac{\prod z_i}{\prod p_k}$$
+<p>1ª reta: $M=20\log|K_B|+20q\log\omega$ <span class="peq">(vale $20\log|K_B|$ em $\omega=1$)</span></p>
+<p class="peq">conferir: $G(0)$ (se finito) e o termo dominante quando $\omega\to\infty$</p>
+<table class="t">
+<tr><th>fator</th><th>inclinação</th><th>fase</th></tr>
+<tr><td>$K_B$</td><td>$0$</td><td>$0^\circ$ ($K_B<0$: $\pm180^\circ$)</td></tr>
+<tr><td>$s^q$</td><td>$20q$ desde o início</td><td>$90q^\circ$</td></tr>
+<tr><td>$1+s/\omega_c$</td><td>$+20$ após $\omega_c$</td><td>$0\to+90^\circ$</td></tr>
+<tr><td>$1/(1+s/\omega_c)$</td><td>$-20$ após $\omega_c$</td><td>$0\to-90^\circ$</td></tr>
+<tr><td>par de polos</td><td>$-40$ após $\omega_n$</td><td>$0\to-180^\circ$</td></tr>
+<tr><td>par de zeros</td><td>$+40$ após $\omega_n$</td><td>$0\to+180^\circ$</td></tr>
+</table>
+<p class="peq">inclinação em dB/déc; multiplicidade $r$ ⇒ $\times r$; zero no SPD $(1-s/\omega_c)$: módulo de zero, fase de polo</p>
+<h3>Retas</h3>
+<p>$M(\omega_b)-M(\omega_a)=S\log_{10}\dfrac{\omega_b}{\omega_a}$, $\;\omega_b=\omega_a\,10^{\Delta M/S}$</p>
+<p class="peq">década = $\times10$; oitava = $\times2$ ($-20$ dB/déc ⇒ $-6{,}02$ dB); meio entre $\omega_a,\omega_b$: $\sqrt{\omega_a\omega_b}$</p>
+<p><b>Fase por retas</b> (real): de $0{,}1\omega_c$ a $10\omega_c$, $45^\circ$/déc, $\pm45^\circ$ em $\omega_c$</p>
+$$A_c(\omega)=45^\circ\big[1+\log_{10}(\omega/\omega_c)\big]$$
+<p class="peq">somar as rampas onde se sobrepõem; inclinações opostas iguais ⇒ patamar</p>
+<p><b>Exato (real simples):</b> $\pm3{,}01$ dB em $\omega_c$; $\pm0{,}97$ dB em $\tfrac{\omega_c}2$ e $2\omega_c$; fase $\pm\arctan\tfrac{\omega}{\omega_c}$</p>
+<h3>Par complexo</h3>
+<p>$a_2s^2+a_1s+a_0=a_0\big[1+2\zeta\tfrac{s}{\omega_n}+(\tfrac{s}{\omega_n})^2\big]$</p>
+<p>$\omega_n=\sqrt{a_0/a_2}$, $\;\zeta=\dfrac{a_1}{2\sqrt{a_0a_2}}$ <span class="peq">($\zeta\ge1$: fatorar em reais)</span></p>
+<p>Em $\omega_n$: $|H_2|=\dfrac1{2\zeta}$, desvio $\delta=-20\log(2\zeta)$, fase $-90^\circ$</p>
+<p class="peq">$\zeta=0{,}1$: $+14$ dB · $0{,}5$: $0$ · $1/\sqrt2$: $-3$ · $1$: $-6$ (zeros: sinal oposto)</p>
+<p>Pico ($\zeta<1/\sqrt2$): $\omega_r=\omega_n\sqrt{1-2\zeta^2}$, $\;|H_2|_{\max}=\dfrac{1}{2\zeta\sqrt{1-\zeta^2}}$</p>
+<p>Do gráfico: $\zeta=\tfrac12\,10^{-\delta/20}$; $\;Q=\dfrac1{2\zeta}$</p>
+<p class="peq">fase exata: $-\operatorname{atan2}(2\zeta r,\,1-r^2)$, $r=\omega/\omega_n$ (cuidar do quadrante)</p>
+<h3>Bode inverso (gráfico → G)</h3>
+<p>$q=S_0/20$; cada quebra: $\Delta S/20$ ordens <span class="peq">(+ zero, − polo; $\pm40$ = duplo ou par)</span></p>
+<p>$|K_B|$ por um ponto conhecido (somar as contribuições já ativas); sinal pela fase ($G$ e $-G$: mesmo módulo); voltar a $K$</p>
+</div>
+
+</div>
+</body>
+</html>
